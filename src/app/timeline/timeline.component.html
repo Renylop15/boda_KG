@@ -1,0 +1,27 @@
+<section id="schedule" class="section-timeline">
+  <div class="timeline-header reveal">
+    <p class="timeline-overline">{{ copy().overline }}</p>
+    <h2 class="timeline-title">{{ copy().title }}</h2>
+  </div>
+
+  <div class="timeline-track">
+    @for (step of copy().steps; track $index; let idx = $index) {
+      <article
+        class="timeline-step reveal"
+        [class.is-highlight]="step.highlight"
+        [class.reveal-delay-1]="idx === 0"
+        [class.reveal-delay-2]="idx === 1"
+        [class.reveal-delay-3]="idx === 2"
+      >
+        <div class="step-marker" aria-hidden="true">
+          <span class="step-dot"></span>
+        </div>
+        <div class="step-body">
+          <span class="step-day">{{ step.day }} · {{ step.date }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.detail }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

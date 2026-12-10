@@ -1,0 +1,85 @@
+<section id="vehicles" class="section-fleet">
+  <div class="fleet-header reveal">
+    <p class="fleet-overline">{{ copy().overline }}</p>
+    <h2 class="fleet-title">{{ copy().title }}</h2>
+    <p class="fleet-subtitle">{{ copy().subtitle }}</p>
+  </div>
+
+  <div class="fleet-grid">
+    @for (vehicle of vehicles(); track vehicle.id; let idx = $index) {
+      <article
+        class="fleet-card reveal"
+        [class.reveal-delay-1]="idx === 0"
+        [class.reveal-delay-2]="idx === 1"
+        [class.reveal-delay-3]="idx === 2"
+      >
+        <div class="fleet-icon" aria-hidden="true">
+          @if (vehicle.id === 'Sedan') {
+            <svg viewBox="0 0 64 32" width="60" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 22h48v-5l-7-2-7-7H22l-7 7-7 2z"/>
+              <circle cx="19" cy="23" r="4"/>
+              <circle cx="46" cy="23" r="4"/>
+            </svg>
+          } @else if (vehicle.id === 'SUV') {
+            <svg viewBox="0 0 64 32" width="60" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 22h50v-6l-5-2-5-8H17l-5 8-5 2z"/>
+              <path d="M27 6v8M39 6v8"/>
+              <circle cx="18" cy="23" r="4.3"/>
+              <circle cx="47" cy="23" r="4.3"/>
+            </svg>
+          } @else {
+            <svg viewBox="0 0 64 32" width="60" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 22h52V10l-7-4H11c-2.5 0-5 2-5 5z"/>
+              <path d="M20 6v8M34 6v8M47 6v8M6 14h52"/>
+              <circle cx="17" cy="23" r="4.2"/>
+              <circle cx="47" cy="23" r="4.2"/>
+            </svg>
+          }
+        </div>
+
+        <h3>{{ vehicle.name }}</h3>
+        <p class="fleet-models">{{ vehicle.models }}</p>
+
+        <ul class="fleet-specs">
+          <li>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>{{ vehicle.passengers }}</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="4" y="7" width="16" height="13" rx="2"/>
+              <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+            </svg>
+            <span>{{ vehicle.luggage }}</span>
+          </li>
+        </ul>
+
+        <p class="fleet-ideal">{{ vehicle.idealFor }}</p>
+
+        <button
+          type="button"
+          class="fleet-cta"
+          (click)="onSelect(vehicle.id)"
+        >
+          {{ copy().selectBtn }} {{ vehicle.name }}
+        </button>
+      </article>
+    }
+  </div>
+
+  <div class="fleet-perks reveal">
+    @for (perk of copy().perks; track $index) {
+      <span class="perk-pill">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        {{ perk }}
+      </span>
+    }
+  </div>
+</section>

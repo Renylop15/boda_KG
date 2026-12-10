@@ -1,0 +1,112 @@
+.section-faq {
+  padding: 88px 20px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border-warm);
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+}
+
+.faq-overline {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--champagne-dark);
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.faq-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  margin: 0 0 44px;
+  color: var(--ink);
+}
+
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: left;
+  border-top: 1px solid var(--border-warm);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-warm);
+  transition: background-color 0.25s ease;
+}
+
+.faq-item.is-open {
+  background-color: var(--bg-ivory);
+}
+
+.faq-question {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-chevron {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--champagne-dark);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(45deg);
+  color: var(--ink);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-answer {
+  margin: 0;
+  padding: 0 14px 22px;
+  font-size: 0.8rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 768px) {
+  .section-faq {
+    padding: 56px 16px;
+  }
+
+  .faq-title {
+    font-size: 1.7rem;
+    margin-bottom: 28px;
+  }
+
+  .faq-question {
+    padding: 16px 10px;
+    font-size: 0.84rem;
+  }
+
+  .faq-answer {
+    padding: 0 10px 18px;
+  }
+}

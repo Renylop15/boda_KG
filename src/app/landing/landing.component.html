@@ -1,104 +1,267 @@
 <div class="wedding-wrapper">
-  <!-- Top Navigation -->
-  <nav class="partners-nav">
+  <!-- Top Navigation con Glassmorphism + Progreso de scroll -->
+  <nav class="partners-nav" [class.is-scrolled]="isScrolled()">
     <div class="logo-container">
-      <img src="/images/logo.png" alt="Vancity" class="vancity-logo">
+      <a href="#booking" class="brand-link">
+        <img src="/images/logo.png" alt="Vancity" width="170" height="42" class="vancity-logo">
+      </a>
     </div>
 
-    <div class="event-sponsors">
-     <!-- <a href="https://www.wdss2026.org/en" target="_blank" class="logo-group-link">
+    <div class="nav-anchors" aria-label="Page sections">
+      <a href="#booking">{{ copy().navBooking }}</a>
+      <a href="#schedule">{{ copy().navSchedule }}</a>
+      <a href="#vehicles">{{ copy().navVehicles }}</a>
+      <a href="#location">{{ copy().navLocation }}</a>
+      <a href="#faq">{{ copy().navFaq }}</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">ENG</button>
+        <button type="button" [class.active]="lang() === 'es'" (click)="setLang('es')">ESP</button>
+      </div>
+
+      <div class="event-sponsors">
         <div class="logo-group">
-          <img src="assets/logo_IGDS.png" alt="IGDS" class="IGDS-logo">
+          <img src="/images/novios.jpg" alt="Maria &amp; Donal" width="46" height="46" class="couple-monogram">
         </div>
-      </a> -->
-      <span class="x-divider"></span>
-      <div class="logo-group">
-       <img src="/images/novios.jpg" alt="Liverpool" class="liverpool-logo"> 
       </div>
     </div>
+
+    <div class="scroll-progress" [style.width.%]="scrollProgress()" aria-hidden="true"></div>
   </nav>
-<!-- Booking Section (Reservaciones) -->
-  <section class="section-booking">
-    <!-- Capa protectora para que el texto se lea bien -->
+
+  <!-- Booking Section (Banner Cinematográfico) -->
+  <section id="booking" class="section-booking">
     <div class="parallax-overlay"></div>
-    
-    <!-- Contenedor del contenido (queda por encima de la imagen) -->
+
     <div class="booking-content">
-      <h2 class="section-title">TRANSPORTATION BOOKING</h2>
+      <p class="booking-overline">{{ copy().bookingOverline }}</p>
+      <h2 class="section-title">{{ copy().bookingTitle }}</h2>
+
       <div class="booking-grid">
-        
         <!-- Card Boda -->
         <div class="booking-card">
-          <h3>WEDDING SHUTTLE</h3>
-          <p><strong>Departures. Hotel Intercontinental Presidente Mexico City Polanco - Hacienda Vista Hermosa Cuernavaca:</strong><br>Friday, Sept 18th, 1:00 PM<br>Saturday, Sept 19th, 9:00 AM</p>
-          <p><strong>Return. Hacienda Vista Hermosa Cuernavaca - Hotel Intercontinental Presidente Mexico City Polanco:</strong><br>Sunday, Sept 20th, 12:30 PM</p>
-          <button class="btn-dark" (click)="goToWeddingBooking()">BOOK SHUTTLE</button>
+          <span class="card-accent" aria-hidden="true"></span>
+          <h3>{{ copy().shuttleTitle }}</h3>
+          <p>
+            <strong>{{ copy().departuresLabel }}</strong><br>
+            {{ copy().departuresDate }}
+          </p>
+          <p>
+            <strong>{{ copy().returnLabel }}</strong><br>
+            {{ copy().returnDate }}
+          </p>
+          <p class="vehicle-options">
+            {{ copy().vehicleIntroPrefix }}<strong>{{ copy().vehicleIntroHighlight }}</strong>{{ copy().vehicleIntroSuffix }}
+          </p>
+          <button type="button" class="btn-dark" (click)="goToWeddingBooking()">
+            {{ copy().bookShuttleBtn }}
+          </button>
         </div>
 
-        <!-- Card Aeropuerto -->
-        <div class="booking-card">
-          <h3>AIRPORT TRANSFER</h3>
-          <p><strong>Airport - Hotel - Airport</strong><br>Personalized transfer service based on your flight itinerary.</p>
-          <button class="btn-dark" (click)="goToAirportBooking()">BOOK AIRPORT TRANSFER</button>
-        </div>
-
+        <!-- Card Aeropuerto (oculta para este evento; activar showAirportTransfer = true en landing.component.ts para futuros eventos) -->
+        @if (showAirportTransfer) {
+          <div class="booking-card">
+            <span class="card-accent" aria-hidden="true"></span>
+            <h3>{{ copy().airportTitle }}</h3>
+            <p>
+              <strong>{{ copy().airportRoute }}</strong><br>
+              {{ copy().airportDesc }}
+            </p>
+            <button type="button" class="btn-dark" (click)="goToAirportBooking()">
+              {{ copy().bookAirportBtn }}
+            </button>
+          </div>
+        }
       </div>
-      <p class="payment-note">SECURE CARD PAYMENTS VIA OPENPAY BBVA</p>
+
+      <p class="payment-note">{{ copy().paymentNote }}</p>
     </div>
   </section>
+
+  <!-- Weekend Timeline (8, 9 y 10 de enero 2027) -->
+  <app-timeline [lang]="lang()" />
+
+  <!-- Fleet Overview (Sedan, SUV & Small Van) -->
+  <app-fleet [lang]="lang()" (selectVehicle)="goToWeddingBooking($event)" />
 
   <!-- Hero Section -->
   <header class="section-hero">
-    <h1 class="title">KIRIA & GERARDO</h1>
-    
-    <!-- Contenedores de Imágenes Principales -->
+    <p class="hero-overline reveal">{{ copy().heroOverline }}</p>
+    <h1 class="title reveal">MARIA &amp; DONAL</h1>
+
     <div class="hero-images">
-      <img src="/images/hero-izq.jpg" alt="Boda 1" class="img-side">
-      <img src="/images/hero-centro.jpg" alt="Kiria y Gerardo" class="img-center">
-      <img src="/images/hero-der.jpg" alt="Boda 2" class="img-side">
+      <button
+        type="button"
+        class="photo-frame frame-side reveal reveal-delay-1"
+        [attr.aria-label]="copy().zoomHint"
+        (click)="openLightbox('/images/hero-izq.jpg', 'Maria & Donal 1')"
+      >
+        <img src="/images/hero-izq.jpg" alt="Maria &amp; Donal 1">
+      </button>
+
+      <button
+        type="button"
+        class="photo-frame frame-center reveal reveal-delay-2"
+        [attr.aria-label]="copy().zoomHint"
+        (click)="openLightbox('/images/hero-centro.jpg', 'Maria & Donal')"
+      >
+        <img src="/images/hero-centro.jpg" alt="Maria &amp; Donal">
+      </button>
+
+      <button
+        type="button"
+        class="photo-frame frame-side reveal reveal-delay-3"
+        [attr.aria-label]="copy().zoomHint"
+        (click)="openLightbox('/images/hero-der.jpg', 'Maria & Donal 2')"
+      >
+        <img src="/images/hero-der.jpg" alt="Maria &amp; Donal 2">
+      </button>
     </div>
-    
-    <h2 class="date">19 · 09 · 2026</h2>
-    <p class="subtitle">JOIN US AS WE EMBARK ON A JOURNEY OF LOVE AND HAPPINESS.</p>
+
+    <h2 class="date reveal">09 · 01 · 2027</h2>
+    <p class="subtitle reveal">{{ copy().heroSubtitle }}</p>
+
+    <div class="calendar-actions reveal">
+      <a
+        class="cal-btn"
+        [href]="googleCalendarUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        {{ copy().addGoogleCal }}
+      </a>
+      <button type="button" class="cal-btn" (click)="downloadIcs()">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        {{ copy().addAppleCal }}
+      </button>
+    </div>
   </header>
 
-  <!-- Countdown Section (Oscura) -->
+  <!-- Countdown Section (Oscura Editorial) -->
   <section class="section-dark section-schedule">
-    <p class="overline">COUNTDOWN TO</p>
-    <h2 class="section-title">OUR SPECIAL DAY</h2>
-    
-    <div class="countdown-grid">
+    <p class="overline reveal">{{ copy().countdownOverline }}</p>
+    <h2 class="section-title reveal">{{ copy().countdownTitle }}</h2>
+
+    <div class="countdown-grid reveal">
       <div class="countdown-item">
-        <!-- Usamos el pipe 'number' para asegurar que siempre haya 2 dígitos (ej. 09) -->
-        <span class="number">{{ days | number:'2.0-0' }}</span>
-        <span class="label">DAYS</span>
+        <span class="number">{{ days() | number:'2.0-0' }}</span>
+        <span class="label">{{ copy().daysLabel }}</span>
       </div>
       <div class="countdown-item">
-        <span class="number">{{ hours | number:'2.0-0' }}</span>
-        <span class="label">HOURS</span>
+        <span class="number">{{ hours() | number:'2.0-0' }}</span>
+        <span class="label">{{ copy().hoursLabel }}</span>
       </div>
       <div class="countdown-item">
-        <span class="number">{{ minutes | number:'2.0-0' }}</span>
-        <span class="label">MINS</span>
+        <span class="number">{{ minutes() | number:'2.0-0' }}</span>
+        <span class="label">{{ copy().minsLabel }}</span>
       </div>
-      <div class="countdown-item">
-        <span class="number">{{ seconds | number:'2.0-0' }}</span>
-        <span class="label">SECS</span>
+      <div class="countdown-item" [class.is-ticking]="secPulse()">
+        <span class="number">{{ seconds() | number:'2.0-0' }}</span>
+        <span class="label">{{ copy().secsLabel }}</span>
       </div>
     </div>
+
+    <p class="countdown-tz reveal">{{ copy().countdownTz }}</p>
   </section>
 
   <!-- Location Section -->
-  <section class="section-light section-location">
-    <h2 class="section-title">LOCATION</h2>
+  <section id="location" class="section-light section-location">
+    <p class="location-overline reveal">{{ copy().locationOverline }}</p>
+    <h2 class="section-title reveal">{{ copy().locationTitle }}</h2>
+
     <div class="location-layout">
-      <div class="loc-text">HACIENDA VISTA HERMOSA<br>CUERNAVACA MORELOS, MEXICO</div>
-      
-      <!-- Contenedor Imagen Ubicación -->
-        <img src="/images/hacienda.jpg" alt="Hacienda en Cuernavaca" class="img-location">      
-      <div class="loc-text">HOST HOTEL<br>MEXICO CITY</div>
+      <a
+        class="loc-link reveal reveal-delay-1"
+        [href]="venueMapsUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="loc-text">{{ copy().venueLine1 }}<br>{{ copy().venueLine2 }}</span>
+        <span class="loc-maps-cta">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+            <circle cx="12" cy="11" r="2.2"/>
+          </svg>
+          {{ copy().mapsCta }}
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="photo-frame frame-location reveal reveal-delay-2"
+        [attr.aria-label]="copy().zoomHint"
+        (click)="openLightbox('/images/hacienda.avif', 'Hacienda Vista Hermosa, Cuernavaca')"
+      >
+        <img src="/images/hacienda.avif" alt="Hacienda Vista Hermosa, Cuernavaca" loading="lazy">
+      </button>
+
+      <a
+        class="loc-link reveal reveal-delay-3"
+        [href]="hotelMapsUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="loc-text">{{ copy().hotelLine1 }}<br>{{ copy().hotelLine2 }}</span>
+        <span class="loc-maps-cta">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+            <circle cx="12" cy="11" r="2.2"/>
+          </svg>
+          {{ copy().mapsCta }}
+        </span>
+      </a>
     </div>
   </section>
 
-  
+  <!-- FAQ Section -->
+  <app-faq [lang]="lang()" />
+
+  <!-- Footer & WhatsApp -->
+  <app-footer [lang]="lang()" [stickyBarActive]="showStickyCta()" />
+
+  <!-- Sticky Mobile CTA Bar -->
+  <div class="mobile-sticky-cta" [class.is-visible]="showStickyCta()">
+    <span class="sticky-label">{{ copy().stickyTitle }}</span>
+    <button type="button" class="sticky-btn" (click)="goToWeddingBooking()">
+      {{ copy().stickyBtn }}
+    </button>
+  </div>
+
+  <!-- Minimalist Photo Lightbox -->
+  @if (lightboxPhoto(); as photo) {
+    <div
+      class="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="photo.alt"
+      (click)="closeLightbox()"
+    >
+      <button
+        type="button"
+        class="lightbox-close"
+        [attr.aria-label]="copy().closeLightbox"
+        (click)="closeLightbox()"
+      >
+        &times;
+      </button>
+      <img
+        class="lightbox-img"
+        [src]="photo.src"
+        [alt]="photo.alt"
+        (click)="$event.stopPropagation()"
+      >
+    </div>
+  }
 </div>

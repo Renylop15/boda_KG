@@ -1,0 +1,28 @@
+<section id="faq" class="section-faq">
+  <div class="faq-header reveal">
+    <p class="faq-overline">{{ copy().overline }}</p>
+    <h2 class="faq-title">{{ copy().title }}</h2>
+  </div>
+
+  <div class="faq-list reveal">
+    @for (item of copy().items; track $index; let idx = $index) {
+      <div class="faq-item" [class.is-open]="openIndex() === idx">
+        <button
+          type="button"
+          class="faq-question"
+          [attr.aria-expanded]="openIndex() === idx"
+          (click)="toggle(idx)"
+        >
+          <span>{{ item.question }}</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            <p class="faq-answer">{{ item.answer }}</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
