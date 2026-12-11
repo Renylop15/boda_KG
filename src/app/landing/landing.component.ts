@@ -30,7 +30,7 @@ interface LightboxPhoto {
 export class LandingComponent {
   // Configuración del evento (separación de eventos y enlace de regreso)
   readonly eventSlug = 'maria-donal-2027';
-  readonly siteUrl = 'https://mylwedding.vancity.mx/';
+  readonly siteUrl = 'https://mydwedding.vancity.mx/';
   readonly bookingBaseUrl = 'https://lab.vancity.mx';
   // Fecha exacta de la boda en zona horaria de Ciudad de México (UTC-06:00)
   readonly weddingDateIso = '2027-01-09T12:00:00-06:00';
