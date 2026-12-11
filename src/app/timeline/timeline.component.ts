@@ -39,8 +39,8 @@ export class TimelineComponent {
             {
               day: 'DOMINGO',
               date: '10 ENE 2027',
-              title: 'Regreso al Aeropuerto',
-              detail: 'Hacienda Vista Hermosa → Aeropuerto Internacional de la Ciudad de México (AICM).'
+              title: 'Regreso a CDMX / Aeropuerto',
+              detail: 'Hacienda Vista Hermosa → AICM o Hotel Camino Real Polanco.'
             }
           ] as TimelineStep[]
         }
@@ -64,8 +64,8 @@ export class TimelineComponent {
             {
               day: 'SUNDAY',
               date: 'JAN 10, 2027',
-              title: 'Return to Airport',
-              detail: 'Hacienda Vista Hermosa → Mexico City International Airport (AICM).'
+              title: 'Return to CDMX / Airport',
+              detail: 'Hacienda Vista Hermosa → Mexico City International Airport (AICM) or Hotel Camino Real Polanco.'
             }
           ] as TimelineStep[]
         }

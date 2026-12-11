@@ -7,7 +7,6 @@ interface FleetOption {
   name: string;
   models: string;
   passengers: string;
-  luggage: string;
   idealFor: string;
 }
 
@@ -27,26 +26,24 @@ export class FleetComponent {
           overline: 'ELIGE TU UNIDAD PRIVADA',
           title: 'UNIDADES DISPONIBLES',
           subtitle:
-            'Traslados puerta a puerta con anfitrión profesional. Selecciona la unidad ideal para tu grupo y equipaje.',
+            'Traslados puerta a puerta con anfitrión profesional. Selecciona la unidad ideal para tu grupo.',
           selectBtn: 'RESERVAR',
           perks: [
             'Unidad 100% privada',
             'Aire acondicionado',
-            'Anfitrión profesional',
-            'Equipaje incluido'
+            'Anfitrión profesional'
           ]
         }
       : {
           overline: 'CHOOSE YOUR PRIVATE RIDE',
           title: 'AVAILABLE VEHICLES',
           subtitle:
-            'Door-to-door private service with a professional host. Pick the unit that best fits your group and luggage.',
+            'Door-to-door private service with a professional host. Pick the unit that best fits your group.',
           selectBtn: 'BOOK',
           perks: [
             '100% Private unit',
             'Climate control A/C',
-            'Professional host',
-            'Luggage included'
+            'Professional host'
           ]
         }
   );
@@ -59,23 +56,20 @@ export class FleetComponent {
             name: 'Sedan',
             models: 'Corolla, Prius o similar',
             passengers: 'Hasta 3 pasajeros',
-            luggage: '2–3 maletas',
             idealFor: 'Parejas o viaje individual'
           },
           {
             id: 'SUV',
             name: 'SUV',
             models: 'Highlander, Sienna o similar',
-            passengers: 'Hasta 4 pasajeros',
-            luggage: '4 maletas',
+            passengers: 'Hasta 5 pasajeros',
             idealFor: 'Familias o grupos pequeños'
           },
           {
             id: 'Small Van',
             name: 'Small Van',
             models: 'Toyota Hiace o similar',
-            passengers: 'Hasta 10 pasajeros',
-            luggage: '8–10 maletas',
+            passengers: 'Hasta 11 pasajeros',
             idealFor: 'Amigos y grupos grandes'
           }
         ]
@@ -85,23 +79,20 @@ export class FleetComponent {
             name: 'Sedan',
             models: 'Corolla, Prius or similar',
             passengers: 'Up to 3 passengers',
-            luggage: '2–3 suitcases',
             idealFor: 'Couples & solo guests'
           },
           {
             id: 'SUV',
             name: 'SUV',
             models: 'Highlander, Sienna or similar',
-            passengers: 'Up to 4 passengers',
-            luggage: '4 suitcases',
+            passengers: 'Up to 5 passengers',
             idealFor: 'Families & small groups'
           },
           {
             id: 'Small Van',
             name: 'Small Van',
             models: 'Toyota Hiace or similar',
-            passengers: 'Up to 10 passengers',
-            luggage: '8–10 suitcases',
+            passengers: 'Up to 11 passengers',
             idealFor: 'Friends & larger groups'
           }
         ]

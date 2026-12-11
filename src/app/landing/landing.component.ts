@@ -90,7 +90,7 @@ export class LandingComponent {
             'Salidas. Hotel Camino Real Polanco – Hacienda Vista Hermosa, Cuernavaca:',
           departuresDate: 'Viernes, 8 de enero de 2027',
           returnLabel:
-            'Regreso. Hacienda Vista Hermosa, Cuernavaca – Aeropuerto Internacional de la Ciudad de México (AICM):',
+            'Regreso. Hacienda Vista Hermosa, Cuernavaca – Aeropuerto Internacional de la Ciudad de México (AICM) o Hotel Camino Real Polanco:',
           returnDate: 'Domingo, 10 de enero de 2027',
           vehicleIntroPrefix: 'Servicio privado disponible en ',
           vehicleIntroHighlight: 'Sedan, SUV y Small Van',
@@ -137,7 +137,7 @@ export class LandingComponent {
             'Departures. Hotel Camino Real Polanco – Hacienda Vista Hermosa, Cuernavaca:',
           departuresDate: 'Friday, January 8, 2027',
           returnLabel:
-            'Return. Hacienda Vista Hermosa, Cuernavaca – Mexico City International Airport (AICM):',
+            'Return. Hacienda Vista Hermosa, Cuernavaca – Mexico City International Airport (AICM) or Hotel Camino Real Polanco:',
           returnDate: 'Sunday, January 10, 2027',
           vehicleIntroPrefix: 'Private service available in ',
           vehicleIntroHighlight: 'Sedan, SUV & Small Van',

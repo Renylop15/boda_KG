@@ -28,12 +28,12 @@ export class FaqComponent {
             {
               question: '¿Cuánto dura aproximadamente cada traslado?',
               answer:
-                'El trayecto de Hotel Camino Real Polanco a Hacienda Vista Hermosa toma entre 1.5 y 2 horas según el tráfico de salida de la CDMX. Para el regreso del domingo hacia el AICM, calcula entre 2 y 2.5 horas; recomendamos programar tu salida al menos 4.5 a 5 horas antes de vuelos internacionales (o 3.5 a 4 horas para vuelos nacionales).'
+                'El trayecto de Hotel Camino Real Polanco a Hacienda Vista Hermosa toma entre 1.5 y 2 horas según el tráfico de salida de la CDMX. Para el regreso del domingo hacia el AICM o Hotel Camino Real Polanco, calcula entre 2 y 2.5 horas; si vas al aeropuerto, recomendamos programar tu salida al menos 4.5 a 5 horas antes de vuelos internacionales (o 3.5 a 4 horas para vuelos nacionales).'
             },
             {
-              question: '¿Qué equipaje incluye cada tipo de unidad?',
+              question: '¿Qué unidades privadas están disponibles?',
               answer:
-                'Cada unidad privada cuenta con espacio asignado: Sedan (hasta 3 pasajeros y 2–3 maletas), SUV (hasta 4 pasajeros y 4 maletas) y Small Van (hasta 10 pasajeros y 8–10 maletas). Si viajas con equipaje voluminoso o maletas extra, te sugerimos elegir la unidad siguiente o escribirnos por WhatsApp.'
+                'Contamos con unidades privadas para distintos tamaños de grupo: Sedan (hasta 3 pasajeros), SUV (hasta 5 pasajeros) y Small Van (hasta 11 pasajeros). Si necesitas asesoría para elegir la mejor opción para tu grupo, escríbenos por WhatsApp.'
             },
             {
               question: '¿Puedo cambiar mi horario de recogida o solicitar cancelación?',
@@ -54,12 +54,12 @@ export class FaqComponent {
             {
               question: 'How long are the transfers?',
               answer:
-                'The drive from Hotel Camino Real Polanco to Hacienda Vista Hermosa takes approximately 1.5 to 2 hours depending on Mexico City traffic. For the Sunday return to AICM, please allow 2 to 2.5 hours; we recommend scheduling pickup at least 4.5 to 5 hours before international flights (or 3.5 to 4 hours for domestic flights).'
+                'The drive from Hotel Camino Real Polanco to Hacienda Vista Hermosa takes approximately 1.5 to 2 hours depending on Mexico City traffic. For the Sunday return to AICM or Hotel Camino Real Polanco, please allow 2 to 2.5 hours; if heading to the airport, we recommend scheduling pickup at least 4.5 to 5 hours before international flights (or 3.5 to 4 hours for domestic flights).'
             },
             {
-              question: 'How much luggage fits in each vehicle?',
+              question: 'What private vehicles are available?',
               answer:
-                'Each private vehicle has dedicated luggage capacity: Sedan (up to 3 passengers, 2–3 suitcases), SUV (up to 4 passengers, 4 suitcases), and Small Van (up to 10 passengers, 8–10 suitcases). If you are traveling with oversized luggage or extra bags, we recommend selecting the next vehicle size up or messaging us on WhatsApp.'
+                'We offer private units for different group sizes: Sedan (up to 3 passengers), SUV (up to 5 passengers), and Small Van (up to 11 passengers). If you need help choosing the right unit for your group, feel free to message us on WhatsApp.'
             },
             {
               question: 'Can I modify my pickup time or cancel my booking?',
