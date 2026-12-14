@@ -240,6 +240,32 @@ h1, h2, h3, .title, .date, .section-title {
   color: var(--ink);
 }
 
+.booking-notice {
+  background-color: var(--bg-warm);
+  border: 1px solid var(--border-warm);
+  border-left: 3px solid var(--champagne);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.booking-notice-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--champagne-dark);
+  font-size: 0.68rem;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.booking-card .booking-notice-text {
+  font-size: 0.76rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
 .btn-dark {
   background-color: var(--ink);
   color: #ffffff;

@@ -95,6 +95,9 @@ export class LandingComponent {
           vehicleIntroPrefix: 'Servicio privado disponible en ',
           vehicleIntroHighlight: 'Sedan, SUV y Small Van',
           vehicleIntroSuffix: ' — elige tu unidad y horario de recogida.',
+          noticeTitle: 'Aviso Importante',
+          noticeBody:
+            'Los novios Maria & Donal cubrirán únicamente el transporte grupal en vans en los horarios oficiales del evento. Si deseas un traslado privado o necesitas viajar en un horario diferente, puedes reservar directamente con Vancity en este portal por cuenta propia.',
           bookShuttleBtn: 'RESERVAR TRANSPORTE PRIVADO',
           airportTitle: 'TRASLADO AEROPUERTO',
           airportRoute: 'Aeropuerto – Hotel – Aeropuerto',
@@ -142,6 +145,9 @@ export class LandingComponent {
           vehicleIntroPrefix: 'Private service available in ',
           vehicleIntroHighlight: 'Sedan, SUV & Small Van',
           vehicleIntroSuffix: ' — choose your vehicle and pickup time.',
+          noticeTitle: 'Important Notice',
+          noticeBody:
+            'Maria & Donal are covering group van transportation on the official wedding schedule only. If you prefer a private transfer or need to travel at a different time, you may book directly with Vancity through this portal at your own expense.',
           bookShuttleBtn: 'BOOK PRIVATE SHUTTLE',
           airportTitle: 'AIRPORT TRANSFER',
           airportRoute: 'Airport - Hotel - Airport',

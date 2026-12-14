@@ -36,7 +36,8 @@ describe('LandingComponent', () => {
     expect(compiled.querySelector('.popular-badge')).toBeNull();
     expect(compiled.querySelectorAll('.cal-btn').length).toBe(2);
     expect(compiled.querySelectorAll('.loc-link').length).toBe(2);
-    expect(compiled.querySelectorAll('.faq-item').length).toBe(4);
+    expect(compiled.querySelector('.booking-notice')?.textContent).toContain('Important Notice');
+    expect(compiled.querySelectorAll('.faq-item').length).toBe(5);
   });
 
   it('should open and close the photo lightbox', () => {
@@ -63,6 +64,7 @@ describe('LandingComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.textContent).toContain('TRANSPORTE PRIVADO DE BODA');
+    expect(compiled.textContent).toContain('Aviso Importante');
     expect(compiled.textContent).toContain('LOGÍSTICA DE TRASLADOS');
     expect(compiled.textContent).toContain('PREGUNTAS FRECUENTES');
     expect(compiled.textContent).toContain('VER EN GOOGLE MAPS');

@@ -26,6 +26,11 @@ export class FaqComponent {
           title: 'PREGUNTAS FRECUENTES',
           items: [
             {
+              question: '¿El transporte privado está cubierto por los novios?',
+              answer:
+                'Los novios Maria & Donal cubrirán únicamente el transporte grupal en vans en los horarios oficiales del evento. Si deseas un traslado privado o necesitas viajar en un horario diferente, puedes reservar directamente con Vancity en este portal por cuenta propia.'
+            },
+            {
               question: '¿Cuánto dura aproximadamente cada traslado?',
               answer:
                 'El trayecto de Hotel Camino Real Polanco a Hacienda Vista Hermosa toma entre 1.5 y 2 horas según el tráfico de salida de la CDMX. Para el regreso del domingo hacia el AICM o Hotel Camino Real Polanco, calcula entre 2 y 2.5 horas; si vas al aeropuerto, recomendamos programar tu salida al menos 4.5 a 5 horas antes de vuelos internacionales (o 3.5 a 4 horas para vuelos nacionales).'
@@ -51,6 +56,11 @@ export class FaqComponent {
           overline: 'HELPFUL INFORMATION',
           title: 'FREQUENTLY ASKED QUESTIONS',
           items: [
+            {
+              question: 'Is private transportation covered by the couple?',
+              answer:
+                'Maria & Donal are covering group van transportation on the official wedding schedule only. If you prefer a private transfer or need to travel at a different time, you may book directly with Vancity through this portal at your own expense.'
+            },
             {
               question: 'How long are the transfers?',
               answer:
